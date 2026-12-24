@@ -1,0 +1,232 @@
+App.js
+import { useState } from "react";
+import "./App.css";
+
+function App() {
+  const [options, setOptions] = useState([
+    { id: 1, text: "HTML", votes: 0 },
+    { id: 2, text: "CSS", votes: 0 },
+    { id: 3, text: "JavaScript", votes: 0 },
+    { id: 4, text: "React", votes: 0 }
+  ]);
+
+  const [voted, setVoted] = useState(false);
+
+  const totalVotes = options.reduce(
+    (total, option) => total + option.votes,
+    0
+  );
+
+  const handleVote = (id) => {
+    if (voted) return;
+
+    setOptions((previousOptions) =>
+      previousOptions.map((option) =>
+        option.id === id
+          ? { ...option, votes: option.votes + 1 }
+          : option
+      )
+    );
+
+    setVoted(true);
+  };
+
+  const resetPoll = () => {
+    setOptions((previousOptions) =>
+      previousOptions.map((option) => ({
+        ...option,
+        votes: 0
+      }))
+    );
+
+    setVoted(false);
+  };
+
+  const highestVotes = Math.max(...options.map((option) => option.votes));
+
+  return (
+    <div className="page">
+      <div className="poll-card">
+        <h1>Classroom Poll</h1>
+        <p className="subtitle">Interactive Student Voting System</p>
+
+        <h2>Which programming language do you like the most?</h2>
+
+        <div className="options">
+          {options.map((option) => {
+            const percentage =
+              totalVotes === 0
+                ? 0
+                : Math.round((option.votes / totalVotes) * 100);
+
+            return (
+              <div className="option" key={option.id}>
+                <button
+                  onClick={() => handleVote(option.id)}
+                  disabled={voted}
+                >
+                  {option.text}
+                </button>
+
+                <div className="result">
+                  <div
+                    className="bar"
+                    style={{ width: `${percentage}%` }}
+                  ></div>
+                </div>
+
+                <p>
+                  {option.votes} votes ({percentage}%)
+                </p>
+              </div>
+            );
+          })}
+        </div>
+
+        <h3>Total Votes: {totalVotes}</h3>
+
+        {voted && <p className="success">Thank you! Your vote has been recorded.</p>}
+
+        {totalVotes > 0 && (
+          <p className="winner">
+            Leading Option:{" "}
+            {options.filter((option) => option.votes === highestVotes)
+              .map((option) => option.text)
+              .join(", ")}
+          </p>
+        )}
+
+        <button className="reset" onClick={resetPoll}>
+          Reset Poll
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export default App;
+
+App.css
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #b3ffdf;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.poll-card {
+  background-color: rgb(210, 255, 234);
+  width: 100%;
+  max-width: 500px;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+  color: #813b02;
+  text-align: center;
+}
+
+.subtitle {
+  text-align: center;
+  color: #777;
+  margin-bottom: 30px;
+}
+
+h2 {
+  font-size: 20px;
+  color: #333;
+  margin-bottom: 25px;
+}
+
+.option {
+  margin-bottom: 20px;
+}
+
+.option button {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #b9cde0;
+  border-radius: 7px;
+  background-color: #f4f8fc;
+  color: #315A8A;
+  font-size: 16px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.option button:hover:not(:disabled) {
+  background-color: #dceafa;
+}
+
+.option button:disabled {
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.result {
+  height: 9px;
+  background-color: #e3eaf1;
+  border-radius: 10px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+.bar {
+  height: 100%;
+  background-color: #2a915d;
+  border-radius: 10px;
+  transition: width 0.3s ease;
+}
+
+.option p {
+  font-size: 13px;
+  color: #666;
+  margin-top: 5px;
+}
+
+h3 {
+  color: #333;
+  text-align: center;
+  margin-top: 25px;
+}
+
+.success {
+  text-align: center;
+  color: #218838;
+  font-weight: bold;
+}
+
+.winner {
+  text-align: center;
+  color: #315A8A;
+  font-weight: bold;
+}
+
+.reset {
+  display: block;
+  margin: 20px auto 0;
+  padding: 11px 25px;
+  background-color: #315A8A;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.reset:hover {
+  background-color: #24466e;
+}
