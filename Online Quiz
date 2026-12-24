@@ -1,0 +1,219 @@
+App.js
+
+import React, { useState } from "react";
+import "./App.css";
+
+function App() {
+  const questions = [
+    {
+      question: "Which language is used for web development?",
+      options: ["HTML", "Python", "Java", "C"],
+      answer: "HTML"
+    },
+    {
+      question: "Which is a JavaScript library?",
+      options: ["React", "MySQL", "PHP", "C++"],
+      answer: "React"
+    },
+    {
+      question: "What does CSS stand for?",
+      options: [
+        "Computer Style Sheet",
+        "Cascading Style Sheets",
+        "Creative Style System",
+        "Colorful Style Sheet"
+      ],
+      answer: "Cascading Style Sheets"
+    },
+    {
+      question: "Which company developed Java?",
+      options: ["Microsoft", "Google", "Sun Microsystems", "Apple"],
+      answer: "Sun Microsystems"
+    },
+    {
+      question: "Which language is used for database management?",
+      options: ["HTML", "MySQL", "CSS", "XML"],
+      answer: "MySQL"
+    }
+  ];
+
+  const [currentQuestion, setCurrentQuestion] = useState(0);
+  const [score, setScore] = useState(0);
+  const [selected, setSelected] = useState("");
+  const [finished, setFinished] = useState(false);
+
+  const handleAnswer = (option) => {
+    if (selected !== "") return;
+
+    setSelected(option);
+
+    if (option === questions[currentQuestion].answer) {
+      setScore(score + 1);
+    }
+  };
+
+  const nextQuestion = () => {
+    if (currentQuestion < questions.length - 1) {
+      setCurrentQuestion(currentQuestion + 1);
+      setSelected("");
+    } else {
+      setFinished(true);
+    }
+  };
+
+  const restartQuiz = () => {
+    setCurrentQuestion(0);
+    setScore(0);
+    setSelected("");
+    setFinished(false);
+  };
+
+  return (
+    <div className="container">
+      <div className="quiz-box">
+        <h2>Online Quiz</h2>
+
+        {finished ? (
+          <div>
+            <h3>Quiz Completed!</h3>
+            <h2>Your Score: {score}/{questions.length}</h2>
+            <button onClick={restartQuiz}>Restart Quiz</button>
+          </div>
+        ) : (
+          <>
+            <p className="score">Score: {score}</p>
+
+            <p>
+              Question {currentQuestion + 1} of {questions.length}
+            </p>
+
+            <h3>{questions[currentQuestion].question}</h3>
+
+            {questions[currentQuestion].options.map((option, index) => (
+              <button
+                className={
+                  selected === option
+                    ? option === questions[currentQuestion].answer
+                      ? "correct"
+                      : "wrong"
+                    : "option"
+                }
+                key={index}
+                onClick={() => handleAnswer(option)}
+                disabled={selected !== ""}
+              >
+                {option}
+              </button>
+            ))}
+
+            {selected !== "" && (
+              <button className="next" onClick={nextQuestion}>
+                Next Question
+              </button>
+            )}
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export default App;
+
+App.css
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #EAF2F8;
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.quiz-box {
+  background-color: white;
+  width: 400px;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+h2 {
+  text-align: center;
+  color: #2C3E50;
+  margin-bottom: 20px;
+}
+
+h3 {
+  margin: 20px 0;
+  color: #333;
+}
+
+p {
+  margin-bottom: 15px;
+  color: #555;
+}
+
+.score {
+  text-align: right;
+  color: #2874A6;
+  font-weight: bold;
+}
+
+.option {
+  width: 100%;
+  padding: 12px;
+  margin: 7px 0;
+  background: #F2F4F4;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.option:hover {
+  background: #D6EAF8;
+}
+
+.correct {
+  width: 100%;
+  padding: 12px;
+  margin: 7px 0;
+  background: #D5F5E3;
+  border: 1px solid green;
+  border-radius: 5px;
+}
+
+.wrong {
+  width: 100%;
+  padding: 12px;
+  margin: 7px 0;
+  background: #FADBD8;
+  border: 1px solid red;
+  border-radius: 5px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+.next {
+  width: 100%;
+  padding: 12px;
+  margin-top: 20px;
+  background: #2874A6;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
