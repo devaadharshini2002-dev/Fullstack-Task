@@ -1,0 +1,239 @@
+App.js
+
+import { useState } from "react";
+import "./App.css";
+
+function App() {
+  const [reservation, setReservation] = useState(null);
+
+  const bookHotel = () => {
+    // Get guest name
+    const name = window.prompt("Enter your guest name:");
+
+    if (name === null || name.trim() === "") {
+      window.alert("Please enter a valid guest name!");
+      return;
+    }
+
+    // Get number of rooms
+    const rooms = window.prompt("Enter the number of rooms:");
+
+    if (rooms === null) {
+      window.alert("Reservation cancelled.");
+      return;
+    }
+
+    const count = Number(rooms);
+
+    if (!Number.isInteger(count) || count <= 0) {
+      window.alert("Please enter a valid number of rooms!");
+      return;
+    }
+
+    // Calculate total amount
+    const price = 3000;
+    const total = count * price;
+
+    // Confirm reservation
+    const confirmation = window.confirm(
+      "Guest Name: " + name +
+      "\nRooms: " + count +
+      "\nPrice per Room: ₹" + price +
+      "\nTotal Amount: ₹" + total +
+      "\n\nDo you want to confirm your reservation?"
+    );
+
+    if (confirmation) {
+      setReservation({
+        name: name.trim(),
+        rooms: count,
+        total: total
+      });
+
+      window.alert("Congratulations! Your hotel reservation is successful.");
+    } else {
+      setReservation(null);
+      window.alert("Your hotel reservation has been cancelled.");
+    }
+  };
+
+  return (
+    <div className="page">
+      <div className="container">
+
+        <h1>🏨 Hotel Reservation</h1>
+        <p className="subtitle">Enjoy a comfortable stay with us!</p>
+
+        <div className="hotel-card">
+          <div className="hotel-image">
+            🏨
+          </div>
+
+          <h2>Grand Palace Hotel</h2>
+          <p className="location">📍 Chennai, Tamil Nadu</p>
+
+          <hr />
+
+          <p><strong>Room Type:</strong> Deluxe Room</p>
+          <p><strong>Facilities:</strong> Wi-Fi, AC, Swimming Pool</p>
+          <p><strong>Check-in:</strong> 12:00 PM</p>
+          <p><strong>Check-out:</strong> 11:00 AM</p>
+
+          <h3 className="price">₹3,000 / Room</h3>
+
+          <button onClick={bookHotel}>
+            Reserve Now
+          </button>
+        </div>
+
+        {reservation && (
+          <div className="result">
+            <h2>Reservation Confirmed!</h2>
+
+            <p>
+              <strong>Guest Name:</strong> {reservation.name}
+            </p>
+
+            <p>
+              <strong>Number of Rooms:</strong> {reservation.rooms}
+            </p>
+
+            <p>
+              <strong>Total Amount:</strong> ₹{reservation.total}
+            </p>
+
+            <p className="success">
+              Status: Confirmed ✓
+            </p>
+          </div>
+        )}
+
+      </div>
+    </div>
+  );
+}
+
+export default App;
+
+App.css
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #DCE8D5, #A9C5A0, #F3F5E9);
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px 15px;
+}
+
+.container {
+  width: 100%;
+  max-width: 500px;
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(50, 90, 50, 0.15);
+}
+
+h1 {
+  color: #456B4A;
+  text-align: center;
+  font-size: 28px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #829681;
+  margin-bottom: 25px;
+}
+
+.hotel-card {
+  background: #F4F7EF;
+  padding: 22px;
+  border-radius: 12px;
+}
+
+.hotel-image {
+  background: #DCE8D5;
+  height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 55px;
+  border-radius: 10px;
+}
+
+.hotel-card h2 {
+  text-align: center;
+  color: #456B4A;
+}
+
+.location {
+  text-align: center;
+  color: #81917E;
+}
+
+.hotel-card p {
+  color: #46564A;
+  margin: 14px 0;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #D6E2D1;
+}
+
+.price {
+  text-align: center;
+  color: #4F8055;
+  font-size: 22px;
+}
+
+button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 15px;
+  background: #527D58;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #365E3D;
+}
+
+.result {
+  margin-top: 22px;
+  padding: 18px;
+  background: #E9F5E8;
+  border-left: 5px solid #4CAF50;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+
+.result h2 {
+  color: #367B45;
+}
+
+.result p {
+  color: #46564A;
+}
+
+.success {
+  color: #21834A !important;
+  font-weight: bold;
+}
