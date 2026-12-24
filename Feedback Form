@@ -1,0 +1,216 @@
+App.js
+
+import { useState } from "react";
+import "./App.css";
+
+function App() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [rating, setRating] = useState("5");
+  const [message, setMessage] = useState("");
+  const [feedbackList, setFeedbackList] = useState([]);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    const newFeedback = {
+      id: Date.now(),
+      name,
+      email,
+      rating,
+      message
+    };
+
+    setFeedbackList((previous) => [...previous, newFeedback]);
+
+    setName("");
+    setEmail("");
+    setRating("5");
+    setMessage("");
+  };
+
+  return (
+    <div className="page">
+      <div className="container">
+        <h1>Feedback Form</h1>
+        <p className="subtitle">We value your feedback!</p>
+
+        <form onSubmit={handleSubmit}>
+          <label>Name</label>
+          <input
+            type="text"
+            placeholder="Enter your name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            required
+          />
+
+          <label>Email</label>
+          <input
+            type="email"
+            placeholder="Enter your email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+
+          <label>Rating</label>
+          <select
+            value={rating}
+            onChange={(e) => setRating(e.target.value)}
+          >
+            <option value="5">Excellent</option>
+            <option value="4">Very Good</option>
+            <option value="3">Good</option>
+            <option value="2">Average</option>
+            <option value="1">Poor</option>
+          </select>
+
+          <label>Your Feedback</label>
+          <textarea
+            placeholder="Write your feedback here..."
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            required
+          />
+
+          <button type="submit">Submit Feedback</button>
+        </form>
+
+        <div className="feedback-section">
+          <h2>Submitted Feedback</h2>
+
+          {feedbackList.length === 0 ? (
+            <p className="empty">No feedback submitted yet.</p>
+          ) : (
+            feedbackList.map((feedback) => (
+              <div className="feedback-card" key={feedback.id}>
+                <h3>{feedback.name}</h3>
+                <p><strong>Email:</strong> {feedback.email}</p>
+                <p><strong>Rating:</strong> {feedback.rating}/5</p>
+                <p><strong>Feedback:</strong> {feedback.message}</p>
+              </div>
+            ))
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default App;
+
+App.css
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #B2DFDB, #80CBC4, #E0F2F1);
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 35px 15px;
+}
+
+.container {
+  width: 100%;
+  max-width: 550px;
+  background: #FFFFFF;
+  padding: 32px;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0, 90, 85, 0.15);
+}
+
+h1 {
+  text-align: center;
+  color: #00796B;
+  font-size: 30px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #789A96;
+  margin-bottom: 25px;
+}
+
+label {
+  display: block;
+  margin-top: 17px;
+  margin-bottom: 8px;
+  color: #00695C;
+  font-weight: bold;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #B2DFDB;
+  border-radius: 9px;
+  font-size: 15px;
+  background: #F5FBFA;
+  outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #009688;
+  box-shadow: 0 0 5px rgba(0, 150, 136, 0.2);
+}
+
+textarea {
+  height: 100px;
+  resize: vertical;
+}
+
+form button {
+  width: 100%;
+  margin-top: 22px;
+  padding: 14px;
+  background: linear-gradient(90deg, #00897B, #26A69A);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+form button:hover {
+  background: #00695C;
+  transform: translateY(-2px);
+}
+
+.feedback-section {
+  margin-top: 32px;
+}
+
+.feedback-section h2 {
+  color: #00796B;
+  font-size: 22px;
+}
+
+.empty {
+  color: #90A4AE;
+  text-align: center;
+}
+
+.feedback-card {
+  background: #E8F5F3;
+  border-left: 5px solid #26A69A;
+  padding: 16px;
+  margin-top: 15px;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+
+.feedback-card h3 {
+  color: #00796B;
+  margin-top: 0;
+}
