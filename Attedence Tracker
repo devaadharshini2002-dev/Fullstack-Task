@@ -1,0 +1,319 @@
+App.js
+
+import { useState } from "react";
+import "./App.css";
+
+function App() {
+  const [students, setStudents] = useState([
+    { id: 1, name: "Ananya", status: "Not Marked" },
+    { id: 2, name: "Priya", status: "Not Marked" },
+    { id: 3, name: "Kavya", status: "Not Marked" },
+    { id: 4, name: "Divya", status: "Not Marked" },
+    { id: 5, name: "Sneha", status: "Not Marked" }
+  ]);
+
+  const markAttendance = (id, status) => {
+    setStudents((previousStudents) =>
+      previousStudents.map((student) =>
+        student.id === id
+          ? { ...student, status }
+          : student
+      )
+    );
+  };
+
+  const resetAttendance = () => {
+    setStudents((previousStudents) =>
+      previousStudents.map((student) => ({
+        ...student,
+        status: "Not Marked"
+      }))
+    );
+  };
+
+  const presentCount = students.filter(
+    (student) => student.status === "Present"
+  ).length;
+
+  const absentCount = students.filter(
+    (student) => student.status === "Absent"
+  ).length;
+
+  const totalStudents = students.length;
+
+  const percentage = Math.round(
+    (presentCount / totalStudents) * 100
+  );
+
+  return (
+    <div className="page">
+      <div className="container">
+        <h1>Attendance Tracker</h1>
+        <p className="subtitle">Student Attendance Management</p>
+
+        <div className="summary">
+          <div className="summary-card">
+            <h2>{totalStudents}</h2>
+            <p>Total Students</p>
+          </div>
+
+          <div className="summary-card present">
+            <h2>{presentCount}</h2>
+            <p>Present</p>
+          </div>
+
+          <div className="summary-card absent">
+            <h2>{absentCount}</h2>
+            <p>Absent</p>
+          </div>
+        </div>
+
+        <h2 className="list-heading">Student List</h2>
+
+        {students.map((student) => (
+          <div className="student-card" key={student.id}>
+            <div className="student-info">
+              <h3>{student.name}</h3>
+              <span className={`status ${
+                student.status === "Present"
+                  ? "present-status"
+                  : student.status === "Absent"
+                  ? "absent-status"
+                  : "pending-status"
+              }`}>
+                {student.status}
+              </span>
+            </div>
+
+            <div className="actions">
+              <button
+                className="present-btn"
+                onClick={() => markAttendance(student.id, "Present")}
+              >
+                Present
+              </button>
+
+              <button
+                className="absent-btn"
+                onClick={() => markAttendance(student.id, "Absent")}
+              >
+                Absent
+              </button>
+            </div>
+          </div>
+        ))}
+
+        <div className="percentage">
+          Attendance Percentage: {percentage}%
+        </div>
+
+        <button className="reset-btn" onClick={resetAttendance}>
+          Reset Attendance
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export default App;
+
+App.css
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #D6EAF8, #AED6F1, #EBF5FB);
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 35px 15px;
+}
+
+.container {
+  width: 100%;
+  max-width: 650px;
+  background: white;
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(40, 80, 120, 0.15);
+}
+
+h1 {
+  text-align: center;
+  color: #24527A;
+  font-size: 30px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #7895AC;
+  margin-bottom: 25px;
+}
+
+.summary {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.summary-card {
+  flex: 1;
+  background: #EAF4FC;
+  padding: 12px 5px;
+  text-align: center;
+  border-radius: 10px;
+}
+
+.summary-card h2 {
+  color: #24527A;
+  margin: 5px;
+  font-size: 25px;
+}
+
+.summary-card p {
+  color: #607D94;
+  font-size: 13px;
+  margin: 5px;
+}
+
+.summary-card.present {
+  background: #E4F5E9;
+}
+
+.summary-card.present h2 {
+  color: #21834A;
+}
+
+.summary-card.absent {
+  background: #FCE8E8;
+}
+
+.summary-card.absent h2 {
+  color: #D64545;
+}
+
+.list-heading {
+  color: #24527A;
+  font-size: 21px;
+}
+
+.student-card {
+  background: #F7FAFD;
+  border: 1px solid #DCE8F2;
+  padding: 15px;
+  margin-top: 12px;
+  border-radius: 10px;
+}
+
+.student-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.student-info h3 {
+  color: #34495E;
+  margin: 5px 0;
+}
+
+.status {
+  padding: 5px 10px;
+  border-radius: 15px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.present-status {
+  background: #D9F2E3;
+  color: #21834A;
+}
+
+.absent-status {
+  background: #FCE0E0;
+  color: #C0392B;
+}
+
+.pending-status {
+  background: #FFF1CC;
+  color: #A66B00;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.actions button {
+  flex: 1;
+  padding: 9px;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.present-btn {
+  background: #27AE60;
+}
+
+.present-btn:hover {
+  background: #1E8449;
+}
+
+.absent-btn {
+  background: #E05A5A;
+}
+
+.absent-btn:hover {
+  background: #C0392B;
+}
+
+.percentage {
+  text-align: center;
+  background: #EAF4FC;
+  color: #24527A;
+  padding: 14px;
+  margin-top: 25px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.reset-btn {
+  display: block;
+  margin: 20px auto 0;
+  padding: 12px 25px;
+  background: #24527A;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.reset-btn:hover {
+  background: #173B5C;
+}
+
+@media (max-width: 450px) {
+  .summary {
+    gap: 6px;
+  }
+
+  .summary-card p {
+    font-size: 11px;
+  }
+
+  .container {
+    padding: 20px;
+  }
+}
