@@ -1,0 +1,249 @@
+App.js
+
+import { useState } from "react";
+import "./App.css";
+
+function App() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [course, setCourse] = useState("Web Development");
+  const [enrollments, setEnrollments] = useState([]);
+
+  const courses = [
+    "Web Development",
+    "Python Programming",
+    "Java Programming",
+    "Data Science",
+    "Artificial Intelligence",
+    "Cloud Computing"
+  ];
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    const alreadyEnrolled = enrollments.some(
+      (item) =>
+        item.email.toLowerCase() === email.trim().toLowerCase() &&
+        item.course === course
+    );
+
+    if (alreadyEnrolled) {
+      alert("You are already enrolled in this course!");
+      return;
+    }
+
+    const newEnrollment = {
+      id: Date.now(),
+      name,
+      email,
+      course
+    };
+
+    setEnrollments((previous) => [...previous, newEnrollment]);
+
+    setName("");
+    setEmail("");
+    setCourse("Web Development");
+  };
+
+  return (
+    <div className="page">
+      <div className="container">
+        <h1>Course Enrollment</h1>
+        <p className="subtitle">Enroll in your favourite course!</p>
+
+        <form onSubmit={handleSubmit}>
+          <label>Student Name</label>
+          <input
+            type="text"
+            placeholder="Enter your name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            required
+          />
+
+          <label>Email Address</label>
+          <input
+            type="email"
+            placeholder="Enter your email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+
+          <label>Select Course</label>
+          <select
+            value={course}
+            onChange={(e) => setCourse(e.target.value)}
+          >
+            {courses.map((item) => (
+              <option key={item} value={item}>
+                {item}
+              </option>
+            ))}
+          </select>
+
+          <button type="submit">Enroll Now</button>
+        </form>
+
+        <div className="enrollment-section">
+          <h2>Enrolled Students</h2>
+
+          <div className="count">
+            Total Enrollments: {enrollments.length}
+          </div>
+
+          {enrollments.length === 0 ? (
+            <p className="empty">No students enrolled yet.</p>
+          ) : (
+            enrollments.map((item) => (
+              <div className="enrollment-card" key={item.id}>
+                <h3>{item.name}</h3>
+                <p><strong>Email:</strong> {item.email}</p>
+                <p><strong>Course:</strong> {item.course}</p>
+                <span className="status">Enrolled</span>
+              </div>
+            ))
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default App;
+
+App.css
+
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #FFE0CC, #FFBFA3, #FFF0E8);
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 35px 15px;
+}
+
+.container {
+  width: 100%;
+  max-width: 550px;
+  background: #FFFFFF;
+  padding: 32px;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(150, 70, 40, 0.15);
+}
+
+h1 {
+  text-align: center;
+  color: #D35436;
+  font-size: 30px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #A77C6D;
+  margin-bottom: 25px;
+}
+
+label {
+  display: block;
+  margin-top: 17px;
+  margin-bottom: 8px;
+  color: #A8432C;
+  font-weight: bold;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #F2C5B3;
+  border-radius: 9px;
+  font-size: 15px;
+  background: #FFFAF7;
+  outline: none;
+}
+
+input:focus, select:focus {
+  border-color: #E87555;
+  box-shadow: 0 0 5px rgba(232, 117, 85, 0.2);
+}
+
+form button {
+  width: 100%;
+  margin-top: 22px;
+  padding: 14px;
+  background: linear-gradient(90deg, #E66B4E, #F08B68);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+form button:hover {
+  background: #C94F34;
+  transform: translateY(-2px);
+}
+
+.enrollment-section {
+  margin-top: 32px;
+}
+
+.enrollment-section h2 {
+  color: #D35436;
+  font-size: 22px;
+}
+
+.count {
+  background: #FFF0E8;
+  color: #B84E32;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.empty {
+  color: #A0A0A0;
+  text-align: center;
+}
+
+.enrollment-card {
+  background: #FFF5EF;
+  border-left: 5px solid #E87555;
+  padding: 16px;
+  margin-top: 15px;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+
+.enrollment-card h3 {
+  color: #C94F34;
+  margin-top: 0;
+}
+
+.enrollment-card p {
+  color: #555;
+}
+
+.status {
+  display: inline-block;
+  background: #D9F2E3;
+  color: #21834A;
+  padding: 5px 12px;
+  border-radius: 15px;
+  font-size: 13px;
+  font-weight: bold;
+}
