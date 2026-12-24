@@ -1,0 +1,229 @@
+App.js
+
+import { useState } from "react";
+import "./App.css";
+
+function App() {
+  const [booking, setBooking] = useState(null);
+
+  const bookFlight = () => {
+    // Prompt dialog for passenger name
+    const name = prompt("Enter your passenger name:");
+
+    if (name === null || name.trim() === "") {
+      alert("Please enter a valid passenger name!");
+      return;
+    }
+
+    // Prompt dialog for number of tickets
+    const tickets = prompt("Enter number of tickets:");
+
+    if (tickets === null) {
+      alert("Booking cancelled.");
+      return;
+    }
+
+    const count = Number(tickets);
+
+    if (!Number.isInteger(count) || count <= 0) {
+      alert("Please enter a valid ticket quantity!");
+      return;
+    }
+
+    const total = count * 2500;
+
+    // Confirmation dialog
+    const confirmBooking = window.confirm(
+      "Passenger: " + name +
+      "\nTickets: " + count +
+      "\nTotal Amount: ₹" + total +
+      "\n\nDo you want to confirm booking?"
+    );
+
+    if (confirmBooking) {
+      const details = {
+        name: name.trim(),
+        tickets: count,
+        total: total
+      };
+
+      setBooking(details);
+
+      // Alert dialog
+      alert("Congratulations! Your flight is booked successfully.");
+    } else {
+      setBooking(null);
+      alert("Your booking has been cancelled.");
+    }
+  };
+
+  return (
+    <div className="page">
+      <div className="container">
+
+        <h1>✈ Flight Ticket Booking</h1>
+        <p className="subtitle">Book your journey with us!</p>
+
+        <div className="flight-card">
+          <h2>Available Flight</h2>
+
+          <div className="route">
+            <div>
+              <h3>MAA</h3>
+              <p>Chennai</p>
+            </div>
+
+            <span>✈ ─────</span>
+
+            <div>
+              <h3>BLR</h3>
+              <p>Bangalore</p>
+            </div>
+          </div>
+
+          <hr />
+
+          <p><strong>Airline:</strong> Sky Airways</p>
+          <p><strong>Departure:</strong> 10:30 AM</p>
+          <p><strong>Ticket Price:</strong> ₹2,500</p>
+
+          <button onClick={bookFlight}>
+            Book Ticket
+          </button>
+        </div>
+
+        {booking && (
+          <div className="result">
+            <h2>Booking Confirmed!</h2>
+            <p><strong>Passenger:</strong> {booking.name}</p>
+            <p><strong>Tickets:</strong> {booking.tickets}</p>
+            <p><strong>Total Amount:</strong> ₹{booking.total}</p>
+            <p className="success">Status: Confirmed ✓</p>
+          </div>
+        )}
+
+      </div>
+    </div>
+  );
+}
+
+export default App;
+
+App.css
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #D6EAF8, #85C1E9, #EBF5FB);
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px 15px;
+}
+
+.container {
+  width: 100%;
+  max-width: 500px;
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 50, 100, 0.15);
+}
+
+h1 {
+  color: #21618C;
+  text-align: center;
+  font-size: 27px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #7895AC;
+  margin-bottom: 25px;
+}
+
+.flight-card {
+  background: #EBF5FB;
+  padding: 22px;
+  border-radius: 12px;
+}
+
+.flight-card h2 {
+  color: #2874A6;
+  text-align: center;
+}
+
+.route {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  color: #2874A6;
+}
+
+.route h3 {
+  font-size: 25px;
+  margin-bottom: 5px;
+}
+
+.route p {
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.flight-card p {
+  color: #34495E;
+  margin: 15px 0;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #C5DCEB;
+}
+
+button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 15px;
+  background: #2874A6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1B4F72;
+}
+
+.result {
+  margin-top: 22px;
+  padding: 18px;
+  background: #E8F8F0;
+  border-left: 5px solid #27AE60;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+
+.result h2 {
+  color: #21834A;
+}
+
+.result p {
+  color: #34495E;
+}
+
+.success {
+  color: #21834A !important;
+  font-weight: bold;
+}
